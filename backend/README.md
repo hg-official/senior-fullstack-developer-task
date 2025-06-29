@@ -96,3 +96,8 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## User Table Changes (2024)
+- The `role` column is now `roles` (JSON array of strings, e.g., ["Admin", "User"]).
+- The `status` column is now an ENUM: 'Enabled', 'Disabled', 'Deleted'.
+- Migration file: `1680000000001-UserRolesAndStatusEnhancement.ts` handles the upgrade and downgrade.

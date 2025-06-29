@@ -30,6 +30,10 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('User not found');
     }
 
+    if (user.status === 'Deleted') {
+      throw new UnauthorizedException('User is deleted');
+    }
+
     request.user = user;
     return true;
   }
