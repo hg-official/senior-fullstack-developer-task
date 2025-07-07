@@ -1,15 +1,5 @@
 <template>
 	<div class="editor">
-		<nav class="navigation">
-			<h1>Editor Page</h1>
-			<div class="nav-links">
-				<router-link to="/home" class="nav-link">Home</router-link>
-				<router-link to="/editor" class="nav-link active">Editor</router-link>
-				<router-link v-if="isAdmin" to="/admin" class="nav-link">Admin</router-link>
-				<button @click="handleLogout" class="logout-btn">Logout</button>
-			</div>
-		</nav>
-		
 		<div class="content">
 			<h2>Welcome {{ username }}!</h2>
 			<p>You have editor privileges.</p>
@@ -50,73 +40,21 @@
 
 <script setup>
 import { computed } from "vue"
-import { useRouter } from "vue-router"
 import { useStore } from "vuex"
 
-const router = useRouter()
 const store = useStore()
 
-// Computed properties from Vuex
 const user = computed(() => store.getters.currentUser)
 const username = computed(() => user.value?.username || 'Guest')
 const userRoles = computed(() => store.getters.userRoles)
 const userStatus = computed(() => user.value?.status || 'Unknown')
 const isAdmin = computed(() => store.getters.isAdmin)
-
-const handleLogout = () => {
-	store.dispatch('logout')
-	router.push('/')
-}
 </script>
 
 <style scoped>
 .editor {
 	min-height: 100vh;
 	background-color: #f5f5f5;
-}
-
-.navigation {
-	background-color: #17a2b8;
-	color: white;
-	padding: 1rem 2rem;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
-
-.nav-links {
-	display: flex;
-	gap: 1rem;
-	align-items: center;
-}
-
-.nav-link {
-	color: white;
-	text-decoration: none;
-	padding: 0.5rem 1rem;
-	border-radius: 4px;
-	transition: background-color 0.3s;
-}
-
-.nav-link:hover {
-	background-color: rgba(255, 255, 255, 0.1);
-}
-
-.nav-link.active {
-	background-color: rgba(255, 255, 255, 0.2);
-}
-
-.logout-btn {
-	background-color: #dc3545;
-	color: white;
-	border: none;
-	padding: 0.5rem 1rem;
-	border-radius: 4px;
-	cursor: pointer;
-}
-
-.logout-btn:hover {
-	background-color: #c82333;
 }
 
 .content {
