@@ -38,7 +38,7 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('User account is disabled');
     }
 
-    // Attach user to request for use in controllers
+    // Attach user to request
     request.user = user;
     return true;
   }

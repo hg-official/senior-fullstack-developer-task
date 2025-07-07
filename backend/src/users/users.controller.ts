@@ -16,7 +16,6 @@ export class UsersController {
   @HttpCode(HttpStatus.OK)
   @UseGuards(AuthGuard)
   async login(@Param('username') username: string, @Req() request: RequestWithUser): Promise<User> {
-    // AuthGuard already handled authorization checks and attached user to request
     return request.user!;
   }
 }
