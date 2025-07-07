@@ -2,37 +2,44 @@
 	<div class="login">
 		<h2>Welcome to HyperGuest Test</h2>
 		<div class="login-form">
-			<input v-model="username" type="text" placeholder="Enter username" />
-			<button @click="handleLogin" :disabled="!username">Login</button>
+			<input 
+				v-model="username" 
+				type="text" 
+				placeholder="Enter username" 
+				:disabled="isLoading"
+			/>
+			<button 
+				@click="handleLogin" 
+				:disabled="!username || isLoading"
+			>
+				{{ isLoading ? 'Logging in...' : 'Login' }}
+			</button>
 		</div>
 		<p v-if="error" class="error">{{ error }}</p>
 	</div>
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { ref, computed } from "vue"
 import { useRouter } from "vue-router"
-import axios from "axios"
+import { useStore } from "vuex"
 
 const router = useRouter()
+const store = useStore()
+
 const username = ref("")
-const error = ref("")
+
+const isLoading = computed(() => store.getters.isLoading)
+const error = computed(() => store.getters.getError)
 
 const handleLogin = async () => {
 	try {
-		error.value = ""
 
-		const response = await axios.post(`/api/users/login/${username.value}`)
-
-		if (response.data) {
-			router.push({
-				path: "/home",
-				query: { username: username.value },
-			})
-		}
+		await store.dispatch('login', username.value)
+		
+		router.push('/home')
 	} catch (err) {
-		error.value =
-			err.response?.data?.message || "Login failed. Please try again."
+		console.error('Login failed:', err)
 	}
 }
 </script>
@@ -57,6 +64,11 @@ input {
 	font-size: 1rem;
 	border: 1px solid #ccc;
 	border-radius: 4px;
+}
+
+input:disabled {
+	background-color: #f5f5f5;
+	cursor: not-allowed;
 }
 
 button {
