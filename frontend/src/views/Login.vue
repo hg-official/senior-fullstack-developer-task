@@ -25,12 +25,10 @@ const store = useStore()
 const handleLogin = async () => {
 	try {
 		error.value = ""
-		//TODO: FIX SERVER ERROR ON LOGIN
+		// TODO: ADD SERVER URL TO .ENV
 		const response = await axios.post(`/api/users/login/${username.value}`)
-
+	   //this will add user to store and other views will be able to show it
 		if (response.data) {
-			//THIS CODE WILL STORE USER IN STORE AND OTHER VIEW WILL BE ABLE TO SHOW IT 
-			//ONCE LOGIN SERVER ERROR IS FIXED
 			store.commit("auth/setUser", response.data)
             router.push({ path: "/home" })
 		
