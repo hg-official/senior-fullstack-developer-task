@@ -28,7 +28,7 @@ const handleLogin = async () => {
 		//TODO: FIX SERVER ERROR ON LOGIN
 		const response = await axios.post(`/api/users/login/${username.value}`)
 
-		if (!response.data) {
+		if (response.data) {
 			//THIS CODE WILL STORE USER IN STORE AND OTHER VIEW WILL BE ABLE TO SHOW IT 
 			//ONCE LOGIN SERVER ERROR IS FIXED
 			store.commit("auth/setUser", response.data)
