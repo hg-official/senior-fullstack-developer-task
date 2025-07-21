@@ -13,22 +13,27 @@
 import { ref } from "vue"
 import { useRouter } from "vue-router"
 import axios from "axios"
+import { useStore } from "vuex"
 
 const router = useRouter()
 const username = ref("")
 const error = ref("")
+const store = useStore()
+
+
 
 const handleLogin = async () => {
 	try {
 		error.value = ""
-
+		//TODO: FIX SERVER ERROR ON LOGIN
 		const response = await axios.post(`/api/users/login/${username.value}`)
 
-		if (response.data) {
-			router.push({
-				path: "/home",
-				query: { username: username.value },
-			})
+		if (!response.data) {
+			//THIS CODE WILL STORE USER IN STORE AND OTHER VIEW WILL BE ABLE TO SHOW IT 
+			//ONCE LOGIN SERVER ERROR IS FIXED
+			store.commit("auth/setUser", response.data)
+            router.push({ path: "/home" })
+		
 		}
 	} catch (err) {
 		error.value =

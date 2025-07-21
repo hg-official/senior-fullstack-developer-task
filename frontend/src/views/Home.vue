@@ -1,15 +1,20 @@
+<script setup>
+import { computed } from "vue"
+import { useStore } from "vuex"
+
+const store = useStore()
+const username = computed(() => store.state.auth.user?.username || "")
+
+</script>
+
+
+
 <template>
 	<div class="home">
 		<h1>Home Page</h1>
 		<p>Welcome {{ username }}!</p>
 	</div>
 </template>
-
-<script setup>
-import { ref } from "vue"
-
-const username = ref("")
-</script>
 
 <style scoped>
 .home {
