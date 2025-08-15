@@ -1,98 +1,150 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Senior Full-Stack Developer Assessment
+⚠️ **NOTE!** Do not submit a pull request to this repository. Fork it and open a pull request in your own fork..
+## Introduction
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Welcome! If you're reviewing this repository, you are likely a candidate for the Senior Full-Stack Developer position at HyperGuest—congratulations on making it this far.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+This task is designed to evaluate your problem-solving skills and full-stack development capabilities.
 
-## Description
+> **Important:** While the frontend uses Vue.js (with Vuex and Vue Router), **prior experience with Vue.js is not required**. The task focuses on functionality, integration, and clean code.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+### Please note:
 
-```bash
-$ npm install
+- **Do not use AI tools (e.g., GitHub Copilot)** for this task. We are evaluating your skills—not those of an assistant.
+- Code quality matters. Please write clean, readable, and maintainable code.
+- Do **not submit a pull request to this repository**. Fork it and open a pull request in your own fork.
+
+### With your submission, include:
+
+- A brief explanation of your implementation.
+- Suggestions for improvements or architectural changes you would recommend. The existing codebase is intentionally not perfect.
+
+---
+
+## Project Overview
+
+This is a full-stack application using the following technologies:
+
+- **Backend**: Node.js, TypeScript, Express, TypeORM
+- **Frontend**: Vue.js (Vuex, Vue Router, Vite)
+- **Database**: SQLite
+
+---
+
+## Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+- Git
+
+---
+
+## Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd <project-directory>
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   # Backend
+   cd backend
+   npm install
+
+   # Frontend
+   cd ../frontend
+   npm install
+   ```
+
+3. **Set environment variables:**
+   - Copy `.env.example` to `.env` in the backend directory.
+   - SQLite is used, so no additional database setup is required.
+
+4. **Run database migrations:**
+   ```bash
+   npm run migration:run
+   ```
+
+5. **Start development servers:**
+   ```bash
+   # Backend (from backend directory)
+   npm run start:dev
+
+   # Frontend (from frontend directory)
+   npm run dev
+   ```
+
+- Application endpoints:
+  - Frontend: http://localhost:5173
+  - Backend: http://localhost:3000
+
+---
+
+## Project Structure
+
+```
+├── backend/        # Backend application
+│   ├── src/        # Source code
+│   ├── database.sqlite
+│   └── package.json
+├── frontend/       # Frontend application
+│   ├── src/        # Source code
+│   └── package.json
+└── README.md
 ```
 
-## Compile and run the project
+---
 
-```bash
-# development
-$ npm run start
+## Assessment Objectives
 
-# watch mode
-$ npm run start:dev
+You will be evaluated on your ability to:
 
-# production mode
-$ npm run start:prod
-```
+- Implement backend business logic
+- Design and expose RESTful APIs
+- Modify and migrate database schema
+- Integrate backend with frontend
+- Manage application state using Vuex
+- Implement routing and authorization
 
-## Run tests
+---
 
-```bash
-# unit tests
-$ npm run test
+## Tasks
 
-# e2e tests
-$ npm run test:e2e
+Implement the following features:
 
-# test coverage
-$ npm run test:cov
-```
+1. **User Role Management**
+   - Replace the current single-role-per-user setup with support for **multiple roles**.
+   - The DB column `role` should be change to `roles` and it's type to `JSON`, it will contain a JSON array of roles
+   - Please use the DB migrations as you would in a real life application
 
-## Deployment
+2. **User Status Enhancement**
+   - Replace the current boolean status field with a new enum: `Enabled`, `Disabled`, and `Deleted`.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+3. **Update both backend and frontend** to support the above changes.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+4. **Authorization Check**
+   - The server should return HTTP 401 Unauthorized if a user's status is `Deleted`.
 
-```bash
-$ npm install -g mau
-$ mau deploy
-```
+5. **Client-Side Implementation Requirements**
+   - Use Vuex for all HTTP requests and state management.
+   - Implement role-based route guards:
+     - Home page: accessible to all users (`regular`, `editor`, `admin`)
+     - Editor page: accessible to `editor` and `admin` users
+     - Admin page: accessible only to `admin` users
+   - Display the username in the welcome message on each page.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+> ⚠️ **All database schema changes must be implemented using TypeORM migration files.**
 
-## Resources
+---
 
-Check out a few resources that may come in handy when working with NestJS:
+## Bonus Task
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+As a bonus, enhance the user interface:
 
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Redesign the navigation bar to make it more modern and user-friendly.
+- You may use UI libraries such as **Vuetify** or others.
+- Feel free to introduce additional UI enhancements that improve the user experience.

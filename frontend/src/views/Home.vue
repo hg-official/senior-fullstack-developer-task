@@ -6,14 +6,15 @@
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { computed } from 'vue'
+import { useStore } from 'vuex'
 
-const username = ref("")
+const store = useStore()
+const username = computed(() => store.getters.username)
 </script>
 
 <style scoped>
 .home {
 	padding: 2rem;
-	text-align: center;
 }
 </style>
