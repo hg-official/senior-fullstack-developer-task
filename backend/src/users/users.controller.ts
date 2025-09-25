@@ -1,4 +1,10 @@
-import { Controller, NotFoundException, Param, Post } from '@nestjs/common';
+import {
+  Controller,
+  NotFoundException,
+  Param,
+  Post,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { User } from './users.entity';
 
@@ -12,6 +18,13 @@ export class UsersController {
 
     if (!user) {
       throw new NotFoundException(`The user - ${username} - not found`);
+    }
+
+    if (user.status === 'Deleted') {
+      console.log(
+        `UsersController:: blocked login for deleted user: ${username}`,
+      );
+      throw new UnauthorizedException('Unauthorized: user deleted');
     }
 
     return user;
