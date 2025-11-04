@@ -10,29 +10,24 @@
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { ref, computed } from "vue"
 import { useRouter } from "vue-router"
-import axios from "axios"
+import { useStore } from "vuex"
+import { LOGIN } from "../store/types"
+import { RouteNames } from "../router/routeNames.enum"
 
 const router = useRouter()
+const store = useStore()
 const username = ref("")
-const error = ref("")
+
+const error = computed(() => store.getters.getErrorMessage)
 
 const handleLogin = async () => {
-	try {
-		error.value = ""
-
-		const response = await axios.post(`/api/users/login/${username.value}`)
-
-		if (response.data) {
-			router.push({
-				path: "/home",
-				query: { username: username.value },
-			})
-		}
-	} catch (err) {
-		error.value =
-			err.response?.data?.message || "Login failed. Please try again."
+	await store.dispatch(LOGIN, username.value);
+	
+	// If login successful (user is set), navigate to home
+	if (store.getters.getUser) {
+		router.push({ name: RouteNames.Home });
 	}
 }
 </script>
