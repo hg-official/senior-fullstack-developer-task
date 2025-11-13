@@ -1,5 +1,17 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
+export enum UserStatus {
+  Enabled = 'Enabled',
+  Disabled = 'Disabled',
+  Deleted = 'Deleted',
+}
+
+export enum UserRoles {
+  Admin = 'Admin',
+  User = 'User',
+  Editor = 'Editor',
+}
+
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn()
@@ -8,9 +20,9 @@ export class User {
   @Column({ unique: true })
   username: string;
 
-  @Column({ default: 'User' }) // ❌ Single role only
-  role: string;
+  @Column('simple-json') //TODO: use ['User'] as default
+  roles: string[];
 
-  @Column()
-  status: boolean;
+  @Column({ type: 'text' })
+  status: UserStatus;
 }

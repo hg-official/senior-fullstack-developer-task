@@ -1,6 +1,16 @@
 <template>
-	<div>
-		<h1>Editors Page</h1>
-		<p>Welcome</p>
-	</div>
+  <div>
+    <h1>Editors Page</h1>
+    <p>Welcome {{ username }}</p>
+  </div>
 </template>
+
+<script setup>
+import { ref } from "vue";
+import { computed } from "vue";
+import { useStore } from "vuex";
+
+const store = useStore();
+
+const username = computed(() => store.getters.getUsername);
+</script>
