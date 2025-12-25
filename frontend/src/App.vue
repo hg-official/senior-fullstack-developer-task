@@ -2,20 +2,26 @@
 	<div>
 		<Navbar v-if="showNavbar" />
 		<router-view />
-		<button v-if="showNavbar" @click="handleLogout">Logout</button>
+		<button v-if="showNavbar" @click="handleLogout" class="logout-btn">
+			Logout
+		</button>
 	</div>
 </template>
 
 <script setup>
 import { computed } from "vue"
 import { useRoute, useRouter } from "vue-router"
+import { useStore } from "vuex"
 import Navbar from "./components/Navbar.vue"
 
 const route = useRoute()
 const router = useRouter()
-const showNavbar = computed(() => route.path !== "/")
+const store = useStore()
+
+const showNavbar = computed(() => route.path !== "/" && store.getters.isAuthenticated)
 
 const handleLogout = () => {
+	store.dispatch("logout")
 	router.push("/")
 }
 </script>
@@ -29,7 +35,7 @@ const handleLogout = () => {
 	color: #2c3e50;
 }
 
-button {
+.logout-btn {
 	padding: 0.5rem 1rem;
 	font-size: 1rem;
 	background-color: #dc3545;
@@ -40,7 +46,7 @@ button {
 	margin-top: 1rem;
 }
 
-button:hover {
+.logout-btn:hover {
 	background-color: #c82333;
 }
 </style>
