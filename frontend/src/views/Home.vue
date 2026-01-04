@@ -5,10 +5,13 @@
 	</div>
 </template>
 
-<script setup>
-import { ref } from "vue"
+<script setup lang="ts">
+import { computed } from "vue"
+import { useStore } from "vuex"
 
-const username = ref("")
+const store = useStore()
+
+const username = computed(() => store.getters.username)
 </script>
 
 <style scoped>

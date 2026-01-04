@@ -1,8 +1,12 @@
 <template>
 	<div>
-		<Navbar v-if="showNavbar" />
-		<router-view />
-		<button v-if="showNavbar" @click="handleLogout">Logout</button>
+		<v-app>
+			<v-main>
+				<Navbar v-if="showNavbar" />
+				<router-view />
+				<button v-if="showNavbar" @click="handleLogout">Logout</button>
+			</v-main>
+		</v-app>
 	</div>
 </template>
 

@@ -9,31 +9,32 @@
 	</div>
 </template>
 
-<script setup>
-import { ref } from "vue"
-import { useRouter } from "vue-router"
-import axios from "axios"
 
+<script setup lang="ts">
+import { ref, computed } from "vue"
+import { useRouter } from "vue-router"
+import { useStore } from "vuex"
+
+const store = useStore()
 const router = useRouter()
 const username = ref("")
 const error = ref("")
 
+const loading = computed(() => store.state.loading)
+
 const handleLogin = async () => {
-	try {
-		error.value = ""
+  if (!username.value) {
+    error.value = "Username is required"
+    return
+  }
 
-		const response = await axios.post(`/api/users/login/${username.value}`)
-
-		if (response.data) {
-			router.push({
-				path: "/home",
-				query: { username: username.value },
-			})
-		}
-	} catch (err) {
-		error.value =
-			err.response?.data?.message || "Login failed. Please try again."
-	}
+  try {
+    error.value = ""
+    await store.dispatch("login", username.value)
+    router.push("/home")
+  } catch {
+    error.value = "Login failed. Please try again."
+  }
 }
 </script>
 
