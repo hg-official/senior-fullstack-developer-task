@@ -3,9 +3,10 @@
 		<h2>Welcome to HyperGuest Test</h2>
 		<div class="login-form">
 			<input v-model="username" type="text" placeholder="Enter username" />
-			<button @click="handleLogin" :disabled="!username">Login</button>
+			<button @click="handleLogin" :disabled="!username || loading">Login</button>
 		</div>
-		<p v-if="error" class="error">{{ error }}</p>
+		<p v-if="loginError" class="error">{{ loginError }}</p>
+		<p v-if="loading">Logging in...</p>
 	</div>
 </template>
 
@@ -18,22 +19,15 @@ import { useStore } from "vuex"
 const store = useStore()
 const router = useRouter()
 const username = ref("")
-const error = ref("")
-
 const loading = computed(() => store.state.loading)
+const loginError = computed(() => store.state.error)
 
 const handleLogin = async () => {
-  if (!username.value) {
-    error.value = "Username is required"
-    return
-  }
-
   try {
-    error.value = ""
     await store.dispatch("login", username.value)
     router.push("/home")
-  } catch {
-    error.value = "Login failed. Please try again."
+  } catch (error) {
+	console.error("Login error:", error)
   }
 }
 </script>
