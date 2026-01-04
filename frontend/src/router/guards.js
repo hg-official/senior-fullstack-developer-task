@@ -10,7 +10,6 @@ export function applyAuthGuards(router) {
 
     if (to.meta.roles) {
       const userRoles = store.getters.roles
-      console.log("User Roles:", userRoles)
       const hasAccess = to.meta.roles.some(role =>
         userRoles.includes(role)
       )

@@ -2,9 +2,8 @@
 	<div>
 		<v-app>
 			<v-main>
-				<Navbar v-if="showNavbar" />
+				<navbar v-if="showNavbar" />
 				<router-view />
-				<button v-if="showNavbar" @click="handleLogout">Logout</button>
 			</v-main>
 		</v-app>
 	</div>
@@ -30,20 +29,5 @@ const handleLogout = () => {
 	-moz-osx-font-smoothing: grayscale;
 	text-align: center;
 	color: #2c3e50;
-}
-
-button {
-	padding: 0.5rem 1rem;
-	font-size: 1rem;
-	background-color: #dc3545;
-	color: white;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-	margin-top: 1rem;
-}
-
-button:hover {
-	background-color: #c82333;
 }
 </style>
