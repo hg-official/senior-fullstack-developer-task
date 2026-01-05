@@ -11,7 +11,7 @@ const dataSourceOptions: DataSourceOptions = {
   entities: [User],
   migrations: [join(__dirname, '..', 'migration', '*{.ts,.js}')],
   migrationsTableName: 'migrations',
-  synchronize: false,
+  synchronize: true,
   logging: true,
 };
 
