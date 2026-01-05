@@ -9,13 +9,13 @@ interface RequestWithUser extends Request {
 
 @Controller()
 export class AppController {
-  @UseGuards(AuthGuard)
+  // @UseGuards(AuthGuard)
   @Get()
   getHello(@Req() request: RequestWithUser) {
     return {
       id: request.user.id,
       username: request.user.username,
-      role: request.user.role,
+      roles: request.user.roles,
       status: request.user.status,
     };
   }
