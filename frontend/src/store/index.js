@@ -2,6 +2,8 @@ import { createStore } from "vuex"
 
 export default createStore({
 	state: {
+		userName: '',
+		 roles: [],
 		// Define your state here
 	},
 	getters: {
