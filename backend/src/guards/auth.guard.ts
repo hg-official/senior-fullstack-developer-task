@@ -1,12 +1,13 @@
 import {
   CanActivate,
   ExecutionContext,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { Request } from 'express';
-import { User } from '../users/users.entity';
+import { User, UserStatus } from '../users/users.entity';
 
 interface RequestWithUser extends Request {
   user?: User;
@@ -26,8 +27,11 @@ export class AuthGuard implements CanActivate {
 
     const user = await this.usersService.findByUsername(username);
 
-    if (!user) {
+    if (!user ) {
       throw new UnauthorizedException('User not found');
+    }
+    if( user.status== UserStatus.Deleted ){
+      throw new UnauthorizedException(`User status is ${user.status}`);
     }
 
     request.user = user;
