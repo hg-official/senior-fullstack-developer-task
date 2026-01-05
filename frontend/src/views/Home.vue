@@ -6,9 +6,12 @@
 </template>
 
 <script setup>
-import { ref } from "vue"
 
-const username = ref("")
+import { ref } from "vue"
+import { useStore } from "vuex";
+
+const store = useStore();
+const username = ref(store.state.userName)
 </script>
 
 <style scoped>

@@ -17,18 +17,19 @@ import axios from "axios"
 const router = useRouter()
 const username = ref("")
 const error = ref("")
-
+import { useStore } from "vuex";
+const store = useStore();
 const handleLogin = async () => {
 	try {
 		error.value = ""
 
 		const response = await axios.post(`/api/users/login/${username.value}`)
-
 		if (response.data) {
-			router.push({
+			router.push({ 
 				path: "/home",
-				query: { username: username.value },
+				query: { username: username.value, roles: response.data.roles },
 			})
+			store.state.userName = username.value
 		}
 	} catch (err) {
 		error.value =
