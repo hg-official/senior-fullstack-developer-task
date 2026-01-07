@@ -1,3 +1,5 @@
+import { roles } from 'src/constants/user-roles';
+import { status } from 'src/constants/user-status';
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
 @Entity('users')
@@ -8,9 +10,9 @@ export class User {
   @Column({ unique: true })
   username: string;
 
-  @Column({ default: 'User' }) // ❌ Single role only
-  role: string;
+  @Column({ default: JSON.stringify([roles.USER]) })
+  roles: JSON; //JSON array
 
   @Column()
-  status: boolean;
+  status: status;
 }
