@@ -11,7 +11,7 @@ export class User {
   username: string;
 
   @Column({ default: JSON.stringify([roles.USER]) })
-  roles: JSON; //JSON array
+  roles: string; //JSON array
 
   @Column()
   status: status;
