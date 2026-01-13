@@ -1,11 +1,17 @@
-import { createApp } from "vue"
-import "./style.css"
-import App from "./App.vue"
-import router from "./router"
-import store from "./store"
+import { createApp } from 'vue';
+import './style.css';
+import App from './App.vue';
+import router from './router';
+import store from './store';
+import axios from 'axios';
 
-const app = createApp(App)
+const savedUser = JSON.parse(localStorage.getItem('user'));
+if (savedUser) {
+	axios.defaults.headers.common['token'] = savedUser.username;
+}
 
-app.use(router)
-app.use(store)
-app.mount("#app")
+const app = createApp(App);
+
+app.use(router);
+app.use(store);
+app.mount('#app');
