@@ -10,14 +10,17 @@
 import { computed } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import Navbar from "./components/Navbar.vue"
+import store from "./store"
 
 const route = useRoute()
 const router = useRouter()
 const showNavbar = computed(() => route.path !== "/")
 
 const handleLogout = () => {
-	router.push("/")
+	store.commit("LOG_OUT")
+    router.push("/")
 }
+
 </script>
 
 <style>
