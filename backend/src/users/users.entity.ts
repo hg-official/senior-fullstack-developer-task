@@ -1,4 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { UserStatus } from './users.types';
 
 @Entity('users')
 export class User {
@@ -24,6 +25,9 @@ export class User {
   })
   roles: string[];
 
-  @Column()
-  status: boolean;
+  @Column({
+    type: 'text',
+    default: UserStatus.Enabled,
+  })
+  status: UserStatus;
 }
