@@ -9,7 +9,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import Navbar from './components/Navbar.vue';
+import Navbar from '@/components/Navbar.vue';
 
 const route = useRoute();
 const router = useRouter();

@@ -1,7 +1,7 @@
 import { Controller, Get, UseGuards, Req } from '@nestjs/common';
-import { AuthGuard } from './guards/auth.guard';
 import { Request } from 'express';
-import { User } from './users/users.entity';
+import { AuthGuard } from '@/guards/auth.guard';
+import { User } from '@/users/users.entity';
 
 interface RequestWithUser extends Request {
   user: User;
@@ -15,7 +15,7 @@ export class AppController {
     return {
       id: request.user.id,
       username: request.user.username,
-      role: request.user.role,
+      roles: request.user.getRolesArray(),
       status: request.user.status,
     };
   }
