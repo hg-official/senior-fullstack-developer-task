@@ -2,7 +2,7 @@
 	<div class="login">
 		<h2>Welcome to HyperGuest Test</h2>
 		<div class="login-form">
-			<input v-model="username" type="text" placeholder="Enter username" />
+			<input v-model="username" type="text" placeholder="Enter username" @keyup.enter="handleLogin" />
 			<button @click="handleLogin" :disabled="!username">Login</button>
 		</div>
 		<p v-if="error" class="error">{{ error }}</p>
