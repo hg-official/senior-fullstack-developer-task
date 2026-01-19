@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
-import { App } from 'supertest/types';
+import { Server } from 'http';
+import request from 'supertest';
 import { AppModule } from '@/app.module';
 
 describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
+  let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -16,7 +16,12 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer()).get('/').expect(200).expect('Hello World!');
+  it('/ (GET) returns 401 without token', () => {
+    const httpServer = app.getHttpServer() as unknown as Server;
+    return request(httpServer).get('/').expect(401).expect({
+      statusCode: 401,
+      message: 'Token header is missing',
+      error: 'Unauthorized',
+    });
   });
 });

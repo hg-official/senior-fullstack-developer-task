@@ -1,84 +1,75 @@
 <template>
-  <div class="login">
-    <h2>Welcome to HyperGuest Test</h2>
-    <div class="login-form">
-      <input v-model="username" type="text" placeholder="Enter username" />
-      <button :disabled="!username" @click="handleLogin">Login</button>
-    </div>
-    <p v-if="error" class="error">{{ error }}</p>
+  <div class="page login-page">
+    <section class="panel login-panel">
+      <p class="eyebrow">Secure Access 😅</p>
+      <h1 class="page-title">HyperGuest Portal</h1>
+      <p class="page-subtitle">Sign in with your assigned username to unlock your workspace.</p>
+      <form class="form-stack" @submit.prevent="handleLogin">
+        <label class="input-label" for="username"> Username </label>
+        <input
+          id="username"
+          v-model="username"
+          type="text"
+          class="input"
+          placeholder="Enter username"
+          autocomplete="username"
+        />
+        <button class="btn primary" type="submit" :disabled="!canSubmit">
+          <span v-if="loading">Signing in...</span>
+          <span v-else>Login</span>
+        </button>
+      </form>
+      <p v-if="error" class="form-error">{{ error }}</p>
+    </section>
+
+    <section class="panel login-side">
+      <h2 class="panel-title">Role-based routes</h2>
+      <p class="panel-text">Your role grants access to the Home, Editor, or Admin sections.</p>
+      <div class="role-grid">
+        <div class="role-card">
+          <p class="role-title">Regular</p>
+          <p class="role-desc">Home access</p>
+        </div>
+        <div class="role-card">
+          <p class="role-title">Editor</p>
+          <p class="role-desc">Home + Editor</p>
+        </div>
+        <div class="role-card">
+          <p class="role-title">Admin</p>
+          <p class="role-desc">Full access</p>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import axios from 'axios';
+import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useStore } from 'vuex';
 
+const store = useStore();
 const router = useRouter();
+const route = useRoute();
+
 const username = ref('');
-const error = ref('');
+
+const loading = computed(() => store.state.loading);
+const error = computed(() => store.state.error);
+const canSubmit = computed(() => username.value.trim().length > 0 && !loading.value);
 
 const handleLogin = async () => {
-  try {
-    error.value = '';
-
-    const response = await axios.post(`/api/users/login/${username.value}`);
-
-    if (response.data) {
-      router.push({
-        path: '/home',
-        query: { username: username.value },
-      });
-    }
-  } catch (err) {
-    error.value = err.response?.data?.message || 'Login failed. Please try again.';
+  const success = await store.dispatch('login', username.value);
+  if (success) {
+    const redirectTarget =
+      typeof route.query.redirect === 'string' ? route.query.redirect : '/home';
+    router.push(redirectTarget);
   }
 };
+
+watch(username, () => {
+  if (store.state.error) {
+    store.commit('setError', null);
+  }
+});
 </script>
-
-<style scoped>
-.login {
-  padding: 2rem;
-  text-align: center;
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-input {
-  padding: 0.5rem;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-button {
-  padding: 0.5rem;
-  font-size: 1rem;
-  background-color: #42b983;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-button:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-button:hover:not(:disabled) {
-  background-color: #3aa876;
-}
-
-.error {
-  color: #dc3545;
-  margin-top: 1rem;
-}
-</style>
