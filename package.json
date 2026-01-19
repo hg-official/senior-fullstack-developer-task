@@ -1,0 +1,38 @@
+{
+  "name": "senior-fullstack-developer-task",
+  "version": "1.0.0",
+  "description": "Full-stack developer assessment task",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "lint": "npm run lint --prefix backend && npm run lint --prefix frontend",
+    "format": "npm run format --prefix backend && npm run format --prefix frontend",
+    "lint:check": "npm run lint:check --prefix backend && npm run lint:check --prefix frontend",
+    "format:check": "npm run format:check --prefix backend && npm run format:check --prefix frontend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a-dov/senior-fullstack-developer-task.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/a-dov/senior-fullstack-developer-task/issues"
+  },
+  "homepage": "https://github.com/a-dov/senior-fullstack-developer-task#readme",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7"
+  },
+  "lint-staged": {
+    "backend/**/*.ts": [
+      "cd backend && npm run format",
+      "cd backend && npm run lint"
+    ],
+    "frontend/**/*.{js,vue}": [
+      "cd frontend && npm run format",
+      "cd frontend && npm run lint"
+    ]
+  }
+}
