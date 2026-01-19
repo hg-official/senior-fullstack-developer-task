@@ -8,14 +8,17 @@
 
 <script setup>
 import { computed } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { useRouter } from "vue-router"
+import { useStore } from "vuex"
 import Navbar from "./components/Navbar.vue"
 
-const route = useRoute()
+const store = useStore()
 const router = useRouter()
-const showNavbar = computed(() => route.path !== "/")
+
+const showNavbar = computed(() => store.getters.isLoggedIn)
 
 const handleLogout = () => {
+	store.dispatch("logout")
 	router.push("/")
 }
 </script>
