@@ -19,8 +19,25 @@ const canSeeEditor = computed(() => store.getters.hasAnyRole(["editor", "admin"]
 <style scoped>
 .navbar {
 	display: flex;
-	justify-content: space-between;
+	justify-content: center;
+	gap: 20px;
 	width: 250px;
 	margin: 0 auto;
+}
+
+.navbar a {
+	padding: 6px 10px;
+	border-radius: 4px;
+	text-decoration: none;
+	color: #2c3e50;
+}
+
+.navbar a:not(.router-link-exact-active):hover {
+	background-color: #e5e7eb;
+}
+
+.navbar a.router-link-exact-active {
+	background-color: #2563eb;
+	color: #ffffff;
 }
 </style>
