@@ -1,19 +1,35 @@
-import { createStore } from "vuex"
+import { createStore } from "vuex";
+import axios from "axios";
+import router from "../router";
 
 export default createStore({
-	state: {
-		// Define your state here
-	},
-	getters: {
-		// Define your getters here
-	},
-	mutations: {
-		// Define your mutations here
-	},
-	actions: {
-		// Define your actions here
-	},
-	modules: {
-		// Define your modules here
-	},
-})
+  state: {
+    user: null
+  },
+
+  getters: {
+    username: (state) => state.user?.username || "",
+    userRoles: (state) => state.user?.roles || []
+  },
+
+  mutations: {
+    SET_USER(state, user) {
+      state.user = user;
+    },
+    CLEAR_USER(state) {
+      state.user = null;
+    }
+  },
+
+  actions: {
+    async fetchUser({ commit }, username) {
+		const { data } = await axios.post(`/api/users/login/${username}`);
+        commit("SET_USER", data);
+		router.push("/home");
+    },
+
+    logout({ commit }) {
+      commit("CLEAR_USER");
+    }
+  }
+});

@@ -1,4 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { UserRole } from './types/user-role';
+import { UserStatus } from './types/user-status';
 
 @Entity('users')
 export class User {
@@ -8,9 +10,9 @@ export class User {
   @Column({ unique: true })
   username: string;
 
-  @Column({ default: 'User' }) // ❌ Single role only
-  role: string;
+  @Column({type: 'json',default: [UserRole.Regular]})
+  roles: UserRole[];
 
-  @Column()
-  status: boolean;
+  @Column({type:'varchar',enum:UserStatus, default: UserStatus.Enabled})
+  status: UserStatus;
 }
