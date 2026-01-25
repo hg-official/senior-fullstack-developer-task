@@ -1,39 +1,28 @@
 <template>
 	<div class="login">
 		<h2>Welcome to HyperGuest Test</h2>
-		<div class="login-form">
+		<div class="form">
 			<input v-model="username" type="text" placeholder="Enter username" />
-			<button @click="handleLogin" :disabled="!username">Login</button>
+			<button @click="onLogin" :disabled="!username || loading">Login</button>
 		</div>
 		<p v-if="error" class="error">{{ error }}</p>
 	</div>
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { ref, computed } from "vue"
 import { useRouter } from "vue-router"
-import axios from "axios"
+import { useStore } from "vuex"
 
 const router = useRouter()
+const store = useStore()
 const username = ref("")
-const error = ref("")
+const loading = computed(() => store.getters.loading)
+const error = computed(() => store.getters.error)
 
-const handleLogin = async () => {
-	try {
-		error.value = ""
-
-		const response = await axios.post(`/api/users/login/${username.value}`)
-
-		if (response.data) {
-			router.push({
-				path: "/home",
-				query: { username: username.value },
-			})
-		}
-	} catch (err) {
-		error.value =
-			err.response?.data?.message || "Login failed. Please try again."
-	}
+async function onLogin() {
+	const { success } = await store.dispatch("login", username.value)
+	if (success) router.push("/home")
 }
 </script>
 
@@ -45,7 +34,7 @@ const handleLogin = async () => {
 	margin: 0 auto;
 }
 
-.login-form {
+.form {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;

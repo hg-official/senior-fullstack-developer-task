@@ -1,18 +1,17 @@
 <template>
-	<div class="home">
+	<div class="page">
 		<h1>Home Page</h1>
 		<p>Welcome {{ username }}!</p>
 	</div>
 </template>
 
 <script setup>
-import { ref } from "vue"
-
-const username = ref("")
+import { useUsername } from "../composables/useUsername"
+const username = useUsername()
 </script>
 
 <style scoped>
-.home {
+.page {
 	padding: 2rem;
 	text-align: center;
 }
