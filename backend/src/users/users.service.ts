@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from './users.entity';
+import { User, UserStatus } from './users.entity';
 
 @Injectable()
 export class UsersService {
@@ -10,7 +10,13 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) {}
 
-  findByUsername(username: string): Promise<User | null> {
-    return this.usersRepository.findOneBy({ username });
+  async findByUsername(username: string): Promise<User | null> {
+    const user = await this.usersRepository.findOneBy({ username });
+
+    if (user?.status === UserStatus.Deleted) {
+      throw new UnauthorizedException();
+    }
+
+    return user;
   }
 }
